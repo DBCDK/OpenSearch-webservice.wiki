@@ -14,7 +14,7 @@ Use of the service requires authentication.
 |---|---|---|---|---|---|---|
 |5.2|<https://opensearch.addi.dk/b3.5_5.2/>|3.5|production|20190906||[WSDL](https://opensearch.addi.dk/b3.5_5.2/?wsdl)|
 |5.2|<https://opensearch.addi.dk/staging_5.2/>|3.5|staging|20190906||[WSDL](https://opensearch.addi.dk/staging_5.2/?wsdl)|
-|5.2|<https://oss-services.dbc.dk/opensearch/5.2/>|3.5|test|20190906||[WSDL](https://oss-services.dbc.dk/opensearch/5.2/)|
+|5.2|<https://opensearch.addi.dk/test_5.2/>|3.5|test|20190906||[WSDL](https://opensearch.addi.dk/test_5.2/?wsdl)|
 
 Syntax and functionality may differ between the different versions of the Open Search web service.
 
