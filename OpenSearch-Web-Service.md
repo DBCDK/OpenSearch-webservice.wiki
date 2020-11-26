@@ -30,7 +30,7 @@ In case of any discrepancy between the documentation on this page and the WSDL/X
 
 The service has three operations:
 
-**search**: send a search query and retrieve matching collections. Example of a basic search request: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="danmark"&agency=100200&profile=test&start=1&stepValue=5>
+**search**: send a search query and retrieve matching collections. Example of a basic search request: <https://opensearch.addi.dk/test_5.2/?action=search&query="danmark"&agency=100200&profile=test&start=1&stepValue=5>
 
 **getObject**: retrieve a specific object in one or more formats by it's identifier. Example of a basic getObjectRequest: <https://opensearch.addi.dk/test_5.2/?action=getObject&identifier=870970-basis:28692765&agency=100200&profile=test>
 
@@ -217,15 +217,15 @@ Data in the data repository is organised in works and manifestations. A work con
 
 Data in the output from the service (result) is organised in searchResults. Each searchResult consists of a collection (and eventually a formattedCollection). A collection consists of one or more objects. Each object represents a manifestation of the specific work. If collectionType in the searchRequest is set to work all manifestations of a work are gathered as individual objects in the same collection.
 
-Example: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="min%20kamp"&agency=100200&profile=test&collectionType=work&start=1&stepValue=5>
+Example: <https://opensearch.addi.dk/test_5.2/?action=search&query="min%20kamp"&agency=100200&profile=test&collectionType=work&start=1&stepValue=5>
 
 If collectionType is set to work-1 objects are organised the same way but only one of the objects is shown.
 
-Example: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="min%20kamp"&agency=100200&profile=test&collectionType=work-1&start=1&stepValue=5>
+Example: <https://opensearch.addi.dk/test_5.2/?action=search&query="min%20kamp"&agency=100200&profile=test&collectionType=work-1&start=1&stepValue=5>
 
 If collectonType is set to manifestation the searchResult will not be organised in works. Instead each collection will consist of exactly one object representing one manifestation
 
-Example: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="min%20kamp"&agency=100200&profile=test&collectionType=manifestation&start=1&stepValue=5>
+Example: <https://opensearch.addi.dk/test_5.2/?action=search&query="min%20kamp"&agency=100200&profile=test&collectionType=manifestation&start=1&stepValue=5>
 
 ### Search Collections (Sources)
 
@@ -239,17 +239,17 @@ Open Search uses CQL for search queries, compliant to level 2 of the CQL 1.2 sta
 
 The default index is cql.keywords if no index is specified in the search request.
 
-Example of CQL-search request: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query=dkcclterm.ti="min%20kamp"%20AND%20term.type=bog&agency=100200&profile=test&start=1&stepValue=1>
+Example of CQL-search request: <https://opensearch.addi.dk/test_5.2/?action=search&query=dkcclterm.ti="min%20kamp"%20AND%20term.type=bog&agency=100200&profile=test&start=1&stepValue=1>
 
-A complete list of available CQL-indexes including available facets can be retrieved here: <https://oss-services.dbc.dk/opensearch/5.2/?showCqlFile&repository=external_test&cql=opensearch_cql.xml.> An overview of available repositories can be retrieved using the service's info-operation. Example: <https://oss-services.dbc.dk/opensearch/5.2/?action=info&agency=100200&profile=test>
+A complete list of available CQL-indexes including available facets can be retrieved here: <https://opensearch.addi.dk/test_5.2/?showCqlFile&repository=external_test&cql=opensearch_cql.xml.> An overview of available repositories can be retrieved using the service's info-operation. Example: <https://opensearch.addi.dk/test_5.2/?action=info&agency=100200&profile=test>
 
-Example of search returning facets for creator and material type: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="danmark"&agency=100200&facetName=facet.creator&facetName=facet.type&numberOfTerms=10&profile=test&start=1&stepValue=0>
+Example of search returning facets for creator and material type: <https://opensearch.addi.dk/test_5.2/?action=search&query="danmark"&agency=100200&facetName=facet.creator&facetName=facet.type&numberOfTerms=10&profile=test&start=1&stepValue=0>
 
 ### Filtering based on holdings items (not version 3.0 of the repository)
 
-From version 3.5 of the Open Search repository it is possible to limit search results based on availability, eg. whether a given material is currently on shelf at a given branch of an agency. Holdings items information are not searchable, but can only be used as limiters. Example: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query=hunde%20AND%20holdingsitem.agencyId=761500%20AND%20holdingsitem.status=OnShelf&agency=761500&profile=opac&start=1&stepValue=5>
+From version 3.5 of the Open Search repository it is possible to limit search results based on availability, eg. whether a given material is currently on shelf at a given branch of an agency. Holdings items information are not searchable, but can only be used as limiters. Example: <https://opensearch.addi.dk/test_5.2/?action=search&query=hunde%20AND%20holdingsitem.agencyId=761500%20AND%20holdingsitem.status=OnShelf&agency=761500&profile=opac&start=1&stepValue=5>
 
-For a search result to represent the actual holdings of an agency, the holdingsitem.agency-index must always be included in a search. Example: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query=phrase.creator=%22helle%20helle%22%20and%20holdingsitem.agencyId=761500&agency=761500&profile=opac&start=1&stepValue=5>
+For a search result to represent the actual holdings of an agency, the holdingsitem.agency-index must always be included in a search. Example: <https://opensearch.addi.dk/test_5.2/?action=search&query=phrase.creator=%22helle%20helle%22%20and%20holdingsitem.agencyId=761500&agency=761500&profile=opac&start=1&stepValue=5>
 
 Limiting on holdings items will only have impact on the two sources "Bibliotekets katalog" ([agencyId]-katalog) and "Folkebiblioteker og Nationalbibliografi (870970-basis)". Result from other sources will always be included in the result set (according to the settings described above).
 
@@ -259,7 +259,7 @@ See <https://danbib.dk> for more details (only in Danish). Information about ava
 
 All objects are available in DKABM-format (<http://biblstandard.dk/abm/).> Bibliographic records are also available as marcXchange (v1.1 <http://www.loc.gov/standards/iso25577/).> Full text objects are available in Docbook-format (<http://docbook.org/).>
 
-Example of request for object in DKABM and marcXchange: <https://oss-services.dbc.dk/opensearch/5.2/?action=getObject&identifier=870970-basis:28692765&objectFormat=dkabm&objectFormat=marcxchange&agency=100200&profile=test>
+Example of request for object in DKABM and marcXchange: <https://opensearch.addi.dk/test_5.2/?action=getObject&identifier=870970-basis:28692765&objectFormat=dkabm&objectFormat=marcxchange&agency=100200&profile=test>
 
 Information about available formats can be retrieved using the service's info-operation.
 
@@ -271,9 +271,9 @@ _Sort_ and _userDefinedRanking_ will be overruled when queryLanguage is set to b
 
 Search results may be sorted ascending or descending by several different parameters, using the sort-parameter. This is done by title, creator or various dates.
 
-Example: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="jonas%20t%20bengtsson"&agency=100200&profile=test&start=1&stepValue=10&sort=date_descending>
+Example: <https://opensearch.addi.dk/test_5.2/?action=search&query="jonas%20t%20bengtsson"&agency=100200&profile=test&start=1&stepValue=10&sort=date_descending>
 
-Results can be ranked based on different criteria. In this example, works where the query terms appear in creator-field are ranked the highest: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="jonas%20t%20bengtsson"&agency=100200&profile=test&start=1&stepValue=10&sort=rank_creator>
+Results can be ranked based on different criteria. In this example, works where the query terms appear in creator-field are ranked the highest: <https://opensearch.addi.dk/test_5.2/?action=search&query="jonas%20t%20bengtsson"&agency=100200&profile=test&start=1&stepValue=10&sort=rank_creator>
 
 Information about available sort- and rank-parameters can be retrieved using the service's info-operation.
 
@@ -341,7 +341,7 @@ In the last example the counterpart of the hasReview-relation, isReviewOf, (poin
 
 The hasOnlineAccess-relation is an example of a relation that points from an object to an external resource. In this case relationType is hasOnlineAccess while the relationUri is the URL of the external resource. Furthermore, the _linkObject_ contains information about how access to the resource may be obtained (for instance access: remote, _accessType_: streaming and _linkTo_: website) and which search collection(s) the object carrying the relation comes from (_linkCollectionIdentifier_).
 
-Example request: <https://oss-services.dbc.dk/opensearch/5.2/?action=getObject&identifier=870970-basis:50952614&agency=100200&profile=test&relationData=full>
+Example request: <https://opensearch.addi.dk/test_5.2/?action=getObject&identifier=870970-basis:50952614&agency=100200&profile=test&relationData=full>
 
 ## Deprecated Versions
 
