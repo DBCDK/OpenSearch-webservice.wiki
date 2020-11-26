@@ -32,9 +32,9 @@ The service has three operations:
 
 **search**: send a search query and retrieve matching collections. Example of a basic search request: <https://oss-services.dbc.dk/opensearch/5.2/?action=search&query="danmark"&agency=100200&profile=test&start=1&stepValue=5>
 
-**getObject**: retrieve a specific object in one or more formats by it's identifier. Example of a basic getObjectRequest: <https://oss-services.dbc.dk/opensearch/5.2/?action=getObject&identifier=870970-basis:28692765&agency=100200&profile=test>
+**getObject**: retrieve a specific object in one or more formats by it's identifier. Example of a basic getObjectRequest: <https://opensearch.addi.dk/test_5.2/?action=getObject&identifier=870970-basis:28692765&agency=100200&profile=test>
 
-**info**: returns service information as well as information about available indexes, search collections etc. for a given agency and profile. Example of an infoRequest: <https://oss-services.dbc.dk/opensearch/5.2/?action=info&agency=100200&profile=test>
+**info**: returns service information as well as information about available indexes, search collections etc. for a given agency and profile. Example of an infoRequest: <https://opensearch.addi.dk/test_5.2/?action=info&agency=100200&profile=test>
 
 #### searchRequest parameters
 
