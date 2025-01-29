@@ -8,7 +8,7 @@ Supported communication methods are SOAP and HTTP POST (XML-requests). Most of O
 
 Use of the service requires authentication.
 
-**OpenSearch er under udfasning, vi henviser til SimpleSearch og ComplexSearch via FBI-API (Fælles BiblioteksInfrastruktur). **
+**OpenSearch er under udfasning, vi henviser til SimpleSearch og ComplexSearch via FBI-API (Fælles BiblioteksInfrastruktur).**
 
 ## Versions
 
